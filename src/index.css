@@ -1,0 +1,139 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: 'Bricolage Grotesque', system-ui, sans-serif;
+    --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+    color-scheme: dark;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    background-color: #06080d;
+    color: #f1f5f9;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #06080d;
+    color: #f1f5f9;
+    overflow-x: clip;
+    letter-spacing: 0.005em;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono-tabular {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Subtle architectural grid overlay without heavy GPU blur */
+.bg-obsidian-grid {
+  background-image:
+    linear-gradient(to right, rgba(148, 163, 184, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.045) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* Smooth cobalt radial ambient aura */
+.bg-cobalt-radial {
+  background: radial-gradient(
+    ellipse 65% 55% at 50% 0%,
+    rgba(37, 99, 235, 0.16),
+    rgba(13, 18, 27, 0.04) 60%,
+    transparent 100%
+  );
+}
+
+@keyframes subtleSweep {
+  0% {
+    transform: translateX(-120%) skewX(-18deg);
+  }
+  50%,
+  100% {
+    transform: translateX(220%) skewX(-18deg);
+  }
+}
+
+@keyframes marqueeStream {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-light-sweep {
+  animation: subtleSweep 7s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.animate-marquee-stream {
+  animation: marqueeStream 34s linear infinite;
+}
+
+.animate-marquee-stream:hover {
+  animation-play-state: paused;
+}
+
+@keyframes rescuenetOrbitOuter {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: -476;
+  }
+}
+
+@keyframes rescuenetOrbitInner {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: 350;
+  }
+}
+
+@keyframes rescuenetAxisSweep {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-rescuenet-orbit-outer {
+  animation: rescuenetOrbitOuter 4.6s linear infinite;
+}
+
+.animate-rescuenet-orbit-inner {
+  animation: rescuenetOrbitInner 6.4s linear infinite;
+}
+
+.animate-rescuenet-axis-sweep {
+  transform-box: view-box;
+  transform-origin: 130px 83px;
+  animation: rescuenetAxisSweep 7.2s linear infinite;
+}
+
+/* Respect reduced motion globally */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
